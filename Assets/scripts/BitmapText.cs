@@ -12,7 +12,7 @@ public class BitmapText : MonoBehaviour
     [SerializeField] private Sprite[] spriteSet;
 
     [Header("Settings")]
-    [SerializeField] private string characters = "!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLM";
+    [SerializeField] private string characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
     [SerializeField] private string text = "HELLO";
     [SerializeField] private float charSpacing = 1f;
     [SerializeField] private float lineSpacing = 12f;

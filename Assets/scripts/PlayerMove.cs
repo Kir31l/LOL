@@ -87,14 +87,8 @@ public class PlayerMove : NetworkBehaviour
 
     // ─── Fusion simulation tick (runs on ALL peers) ──────────
 
-    int tickCount;
-
     public override void FixedUpdateNetwork()
     {
-        tickCount++;
-        var isLocal = Object.HasInputAuthority;
-        Debug.Log($"[PlayerMove.FUN] tick={tickCount} obj={Object.Id} local={isLocal} auth={Object.InputAuthority} runner.IsServer={Runner.IsServer}");
-
         // Poll NetworkPlayer.CurrentLives directly instead of global LivesManager.
         // This ensures each player's death/respawn is INDEPENDENT from others.
         // NOTE: We use isDead flag instead of enabled=false because disabling the
@@ -129,11 +123,7 @@ public class PlayerMove : NetworkBehaviour
         // On the client: the input they just sent via OnInput.
         // On the server: the input queue from all connected clients.
         if (!GetInput<NetworkInputData>(out var input))
-        {
-            Debug.Log($"[PlayerMove.FUN] GetInput FALSE for obj={Object.Id} local={isLocal} — proxy skip");
             return;
-        }
-        Debug.Log($"[PlayerMove.FUN] GetInput TRUE move={input.HorizontalDirection} jump={input.Buttons.IsSet(MyButtons.Jump)}");
 
         // ─── Timers ────────────────────────────────────────
         if (IsInvulnerable)
@@ -205,7 +195,6 @@ public class PlayerMove : NetworkBehaviour
         {
             rb.linearVelocity = new Vector2(input.HorizontalDirection * speed, rb.linearVelocity.y);
         }
-        Debug.Log($"[PlayerMove.FUN] final vel={rb.linearVelocity} pos={transform.position} obj={Object.Id} local={isLocal}");
 
         // ─── Animation state ───────────────────────────────
         UpdateAnimation();
